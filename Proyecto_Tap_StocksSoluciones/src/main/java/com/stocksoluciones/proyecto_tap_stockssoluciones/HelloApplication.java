@@ -15,19 +15,21 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
 
         URL ruta = HelloApplication.class.getResource(
-                "/com/stocksoluciones/proyecto_tap_stockssoluciones/views/categorias-view.fxml"
+                "/com/stocksoluciones/proyecto_tap_stockssoluciones/views/menu-view.fxml"
         );
 
         if (ruta == null) {
-            throw new RuntimeException("No se encontró categorias-view.fxml");
+            throw new RuntimeException("No se encontró menu-view.fxml");
         }
 
         FXMLLoader fxmlLoader = new FXMLLoader(ruta);
 
         Scene scene = new Scene(fxmlLoader.load());
 
-        stage.setTitle("StockSoluciones - Gestión de categorías");
+        stage.setTitle("StockSoluciones - Menú Principal");
         stage.setScene(scene);
+        stage.setMinWidth(750);
+        stage.setMinHeight(650);
         stage.show();
     }
 }

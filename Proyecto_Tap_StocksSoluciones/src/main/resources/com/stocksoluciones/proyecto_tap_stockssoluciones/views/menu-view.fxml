@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20.0"
+      prefWidth="750.0" prefHeight="650.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.stocksoluciones.proyecto_tap_stockssoluciones.controller.MenuController">
+
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="STOCKSOLUCIONES"
+           style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+
+    <Label text="Sistema de control de inventario"
+           style="-fx-font-size: 16px;"/>
+
+    <GridPane alignment="CENTER" hgap="15" vgap="15">
+
+        <Button text="Categorías" onAction="#abrirCategorias"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+
+        <Button text="Productos" onAction="#abrirProductos"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Button text="Entradas y salidas" onAction="#abrirMovimientos"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+        <Button text="Historial" onAction="#abrirHistorial"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Button text="Reportes" onAction="#abrirReportes"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+
+        <Button text="Gráficas" onAction="#abrirGraficas"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Button text="Exportar CSV" onAction="#abrirExportacionCSV"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+
+        <Button text="Importar CSV" onAction="#abrirImportacionCSV"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Button text="Exportar JSON" onAction="#abrirExportacionJSON"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+
+        <Button text="Importar JSON" onAction="#abrirImportacionJSON"
+                prefWidth="200" prefHeight="55"
+                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+    </GridPane>
+
+    <Label text="StockSoluciones - Administración de inventario"
+           style="-fx-font-size: 12px;"/>
+
+</VBox>
