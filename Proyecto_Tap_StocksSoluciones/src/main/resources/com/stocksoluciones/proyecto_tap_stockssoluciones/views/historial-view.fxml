@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksoluciones.proyecto_tap_stockssoluciones.controller.HistorialController"
+            prefWidth="1000" prefHeight="650">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #263445; -fx-padding: 20;">
+            <Label text="STOCKSOLUCIONES"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Historial de movimientos"
+                   style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Movimientos registrados"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10">
+                <Button text="Actualizar historial" onAction="#actualizar"/>
+            </HBox>
+
+            <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="160"/>
+                    <TableColumn fx:id="colProducto" text="Producto" prefWidth="150"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="80"/>
+                    <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="150"/>
+                    <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="200"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblMensaje" text="Historial de movimientos"/>
+        </VBox>
+    </center>
+</BorderPane>
