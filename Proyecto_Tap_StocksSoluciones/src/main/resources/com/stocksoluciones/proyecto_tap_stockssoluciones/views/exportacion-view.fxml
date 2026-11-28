@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksoluciones.proyecto_tap_stockssoluciones.controller.ExportacionController"
+            prefWidth="950" prefHeight="600">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #263445; -fx-padding: 20;">
+            <Label text="STOCKSOLUCIONES"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Exportación de inventario"
+                   style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <Label text="Exportar productos"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Guarda todos los productos activos en un archivo CSV."
+                   style="-fx-font-size: 15px;"/>
+
+            <Button text="Exportar inventario a CSV"
+                    onAction="#exportarCSV"
+                    prefWidth="250"
+                    prefHeight="45"/>
+
+            <Label fx:id="lblMensaje"
+                   text="Esperando exportación..."
+                   style="-fx-font-size: 14px;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>
