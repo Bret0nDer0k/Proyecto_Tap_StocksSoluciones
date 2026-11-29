@@ -4,13 +4,23 @@ package com.stocksoluciones.proyecto_tap_stockssoluciones.controller;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.event.ActionEvent;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class MenuController {
+
+    @FXML
+    private StackPane contenidoPrincipal;
+
+    private Node vistaInicio;
+
+    @FXML
+    public void initialize() {
+        vistaInicio = contenidoPrincipal.getChildren().get(0);
+    }
 
     private void abrirVista(ActionEvent event, String archivo, String titulo) {
         try {
@@ -20,19 +30,29 @@ public class MenuController {
                     )
             );
 
-            Scene scene = new Scene(loader.load());
+            Node vista = loader.load();
+
+            contenidoPrincipal.getChildren().setAll(vista);
 
             Stage ventana = (Stage) ((Node) event.getSource())
                     .getScene().getWindow();
 
             ventana.setTitle("StockSoluciones - " + titulo);
-            ventana.setScene(scene);
-            ventana.show();
 
         } catch (IOException e) {
             System.out.println("Error al abrir pantalla: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    private void abrirInicio(ActionEvent event) {
+        contenidoPrincipal.getChildren().setAll(vistaInicio);
+
+        Stage ventana = (Stage) ((Node) event.getSource())
+                .getScene().getWindow();
+
+        ventana.setTitle("StockSoluciones - Panel principal");
     }
 
     @FXML

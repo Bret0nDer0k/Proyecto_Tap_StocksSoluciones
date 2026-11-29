@@ -151,42 +151,80 @@ public class ProductoController {
         }
     }
 
+    private Producto obtenerProductoFormulario() {
+
+        if (txtCodigo.getText().trim().isEmpty()
+                || txtNombre.getText().trim().isEmpty()
+                || txtPrecioCompra.getText().trim().isEmpty()
+                || txtPrecioVenta.getText().trim().isEmpty()
+                || txtStock.getText().trim().isEmpty()
+                || txtStockMinimo.getText().trim().isEmpty()
+                || cmbCategoria.getValue() == null
+                || cmbUnidad.getValue() == null) {
+
+            throw new IllegalArgumentException(
+                    "Completa todos los campos obligatorios");
+        }
+
+        double precioCompra = Double.parseDouble(
+                txtPrecioCompra.getText().trim());
+
+        double precioVenta = Double.parseDouble(
+                txtPrecioVenta.getText().trim());
+
+        int stock = Integer.parseInt(txtStock.getText().trim());
+
+        int stockMinimo = Integer.parseInt(
+                txtStockMinimo.getText().trim());
+
+        if (precioCompra < 0 || precioVenta < 0) {
+            throw new IllegalArgumentException(
+                    "Los precios no pueden ser negativos");
+        }
+
+        if (stock < 0 || stockMinimo < 0) {
+            throw new IllegalArgumentException(
+                    "Las cantidades no pueden ser negativas");
+        }
+
+        Producto producto = new Producto(
+                txtCodigo.getText().trim(),
+                txtNombre.getText().trim(),
+                txtDescripcion.getText().trim(),
+                cmbCategoria.getValue().getIdCategoria(),
+                precioCompra,
+                precioVenta,
+                stock,
+                stockMinimo,
+                cmbUnidad.getValue()
+        );
+
+        return producto;
+    }
+
+
+
     @FXML
     private void registrar() {
         try {
-            if (txtCodigo.getText().trim().isEmpty()
-                    || txtNombre.getText().trim().isEmpty()
-                    || cmbCategoria.getValue() == null
-                    || cmbUnidad.getValue() == null) {
-
-                lblMensaje.setText("Completa los campos obligatorios");
-                return;
-            }
-
-            Producto producto = new Producto(
-                    txtCodigo.getText().trim(),
-                    txtNombre.getText().trim(),
-                    txtDescripcion.getText().trim(),
-                    cmbCategoria.getValue().getIdCategoria(),
-                    Double.parseDouble(txtPrecioCompra.getText()),
-                    Double.parseDouble(txtPrecioVenta.getText()),
-                    Integer.parseInt(txtStock.getText()),
-                    Integer.parseInt(txtStockMinimo.getText()),
-                    cmbUnidad.getValue()
-            );
+            Producto producto = obtenerProductoFormulario();
 
             if (productoDAO.insertar(producto)) {
                 lblMensaje.setText("Producto registrado correctamente");
                 cargarProductos();
                 limpiar();
             } else {
-                lblMensaje.setText("No se pudo registrar el producto");
+                lblMensaje.setText("No se pudo registrar. Verifica que el código no exista");
             }
 
         } catch (NumberFormatException e) {
-            lblMensaje.setText("Verifica los precios y las cantidades");
+            lblMensaje.setText("Verifica que los precios y cantidades sean números válidos");
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText(e.getMessage());
         }
     }
+
+
 
     @FXML
     private void modificar() {
@@ -199,41 +237,34 @@ public class ProductoController {
         }
 
         try {
-            if (txtCodigo.getText().trim().isEmpty()
-                    || txtNombre.getText().trim().isEmpty()
-                    || cmbCategoria.getValue() == null
-                    || cmbUnidad.getValue() == null) {
+            Producto producto = obtenerProductoFormulario();
 
-                lblMensaje.setText("Completa los campos obligatorios");
-                return;
-            }
-
-            seleccionado.setCodigo(txtCodigo.getText().trim());
-            seleccionado.setNombre(txtNombre.getText().trim());
-            seleccionado.setDescripcion(txtDescripcion.getText().trim());
-            seleccionado.setIdCategoria(
-                    cmbCategoria.getValue().getIdCategoria());
-            seleccionado.setPrecioCompra(
-                    Double.parseDouble(txtPrecioCompra.getText()));
-            seleccionado.setPrecioVenta(
-                    Double.parseDouble(txtPrecioVenta.getText()));
-            seleccionado.setStock(Integer.parseInt(txtStock.getText()));
-            seleccionado.setStockMinimo(
-                    Integer.parseInt(txtStockMinimo.getText()));
-            seleccionado.setUnidad(cmbUnidad.getValue());
+            seleccionado.setCodigo(producto.getCodigo());
+            seleccionado.setNombre(producto.getNombre());
+            seleccionado.setDescripcion(producto.getDescripcion());
+            seleccionado.setIdCategoria(producto.getIdCategoria());
+            seleccionado.setPrecioCompra(producto.getPrecioCompra());
+            seleccionado.setPrecioVenta(producto.getPrecioVenta());
+            seleccionado.setStock(producto.getStock());
+            seleccionado.setStockMinimo(producto.getStockMinimo());
+            seleccionado.setUnidad(producto.getUnidad());
 
             if (productoDAO.actualizar(seleccionado)) {
                 lblMensaje.setText("Producto modificado correctamente");
                 cargarProductos();
                 limpiar();
             } else {
-                lblMensaje.setText("No se pudo modificar el producto");
+                lblMensaje.setText("No se pudo modificar. Verifica que el código no exista");
             }
 
         } catch (NumberFormatException e) {
-            lblMensaje.setText("Verifica los precios y las cantidades");
+            lblMensaje.setText("Verifica que los precios y cantidades sean números válidos");
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText(e.getMessage());
         }
     }
+
+
 
     @FXML
     private void eliminar() {
@@ -245,14 +276,26 @@ public class ProductoController {
             return;
         }
 
-        if (productoDAO.eliminar(seleccionado.getIdProducto())) {
-            lblMensaje.setText("Producto desactivado correctamente");
-            cargarProductos();
-            limpiar();
-        } else {
-            lblMensaje.setText("No se pudo desactivar el producto");
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("Desactivar producto");
+        confirmacion.setContentText(
+                "¿Estás seguro de que deseas desactivar el producto "
+                        + seleccionado.getNombre() + "?");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                == ButtonType.OK) {
+
+            if (productoDAO.eliminar(seleccionado.getIdProducto())) {
+                lblMensaje.setText("Producto desactivado correctamente");
+                cargarProductos();
+                limpiar();
+            } else {
+                lblMensaje.setText("No se pudo desactivar el producto");
+            }
         }
     }
+
 
     @FXML
     private void limpiar() {
