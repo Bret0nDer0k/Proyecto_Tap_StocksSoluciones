@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksoluciones.proyecto_tap_stockssoluciones.controller.GraficoController"
+            prefWidth="950" prefHeight="700">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #263445; -fx-padding: 20;">
+            <Label text="STOCKSOLUCIONES"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Reportes gráficos de inventario"
+                   style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Inventario actual"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <BarChart fx:id="graficoBarras" prefHeight="300" maxHeight="300">
+                <xAxis>
+                    <CategoryAxis label="Productos"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Existencias"/>
+                </yAxis>
+            </BarChart>
+
+            <Label text="Distribución de existencias"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <PieChart fx:id="graficoCircular" prefHeight="300" maxHeight="300"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

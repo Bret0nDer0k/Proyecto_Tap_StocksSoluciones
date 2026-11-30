@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksoluciones.proyecto_tap_stockssoluciones.controller.ProductoController"
+            prefWidth="1000" prefHeight="700">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #263445; -fx-padding: 20;">
+            <Label text="STOCKSOLUCIONES"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Gestión de productos"
+                   style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Datos del producto"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="10">
+                <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Código"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombre" promptText="Nombre del producto"
+                           GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Descripción:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDescripcion" promptText="Descripción"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Categoría:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbCategoria" promptText="Seleccionar categoría"
+                          GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Precio compra:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPrecioCompra" promptText="0.00"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Precio venta:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtPrecioVenta" promptText="0.00"
+                           GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Stock:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtStock" promptText="0"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Stock mínimo:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtStockMinimo" promptText="5"
+                           GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <Label text="Unidad:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbUnidad" promptText="Seleccionar unidad"
+                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Registrar" onAction="#registrar"/>
+                <Button text="Modificar" onAction="#modificar"/>
+                <Button text="Eliminar" onAction="#eliminar"/>
+                <Button text="Limpiar" onAction="#limpiar"/>
+            </HBox>
+
+            <Label text="Productos registrados"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colCategoria" text="Categoría (ID)" prefWidth="100"/>
+                    <TableColumn fx:id="colCompra" text="Compra" prefWidth="90"/>
+                    <TableColumn fx:id="colVenta" text="Venta" prefWidth="90"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="70"/>
+                    <TableColumn fx:id="colUnidad" text="Unidad" prefWidth="80"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblMensaje" text="Sistema de productos"/>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksoluciones.proyecto_tap_stockssoluciones.controller.ReporteController"
+            prefWidth="950" prefHeight="600">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #263445; -fx-padding: 20;">
+            <Label text="STOCKSOLUCIONES"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Reporte de productos con stock bajo"
+                   style="-fx-text-fill: white; -fx-font-size: 15px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Productos que necesitan reabastecimiento"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Button text="Actualizar reporte" onAction="#actualizar"/>
+
+            <TableView fx:id="tablaReporte" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                    <TableColumn fx:id="colNombre" text="Producto" prefWidth="200"/>
+                    <TableColumn fx:id="colStock" text="Stock actual" prefWidth="120"/>
+                    <TableColumn fx:id="colStockMinimo" text="Stock mínimo" prefWidth="120"/>
+                    <TableColumn fx:id="colUnidad" text="Unidad" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblMensaje" text="Reporte de inventario"/>
+        </VBox>
+    </center>
+
+</BorderPane>
